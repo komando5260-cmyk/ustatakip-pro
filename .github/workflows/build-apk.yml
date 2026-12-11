@@ -11,7 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ZIP Dosyasini Ac
-        run: unzip -o UstaTakip-Pro-GitHub-APK.zip
+        run: |
+          for z in *.zip; do
+            if [ -f "$z" ]; then unzip -o "$z"; fi
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -24,6 +27,7 @@ jobs:
           npm install
           npx cap add android
           npx cap sync android
+          if [ -d assets/res ]; then cp -rf assets/res/* android/app/src/main/res/; fi
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
